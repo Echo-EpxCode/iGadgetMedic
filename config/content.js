@@ -20,7 +20,7 @@ const content = {
             href: "#services",
         },
 
-        highlights: ["Fast Turnaround", "High Quality Parts", "Affordable Prices", "Trusted Service"],
+        highlights: ["Fast Repairs", "High-Quality Parts", "Expert Technicians", "Affordable Prices"],
 
         image: {
             src: "./assets/images/iGadgetMedics/wallpaper.jpg",
@@ -492,21 +492,21 @@ const content = {
                 value: "Google Review",
                 label: "Share your experience on Google",
                 iconImage: "./assets/icons/google.svg",
-                url: "https://search.google.com/local/writereview?placeid=ChIJK-eBIABz-TIRiTfXXcT1XiM",
+                url: "https://search.google.com/local/writereview?placeid=ChIJFQvSYwBz-TIRMnErSpffDWU",
                 target: "_blank",
             },
             {
                 value: "Facebook",
                 label: "Follow us on Facebook",
                 iconImage: "./assets/icons/facebook.svg",
-                url: "https://www.facebook.com/profile.php?id=61579611569519",
+                url: "https://www.facebook.com/iGadgetMedic",
                 target: "_blank",
             },
             {
                 value: "TikTok",
                 label: "Follow us on TikTok",
                 iconImage: "./assets/icons/tiktok.svg",
-                url: "https://www.tiktok.com/@kibatech01",
+                url: "https://www.tiktok.com/@bhelleangeladalabs",
                 target: "_blank",
             },
         ],

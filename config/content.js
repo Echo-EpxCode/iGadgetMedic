@@ -23,7 +23,7 @@ const content = {
         highlights: ["Fast Turnaround", "High Quality Parts", "Affordable Prices", "Trusted Service"],
 
         image: {
-            src: "./assets/images/bg_03.jpg",
+            src: "./assets/images/iGadgetMedics/wallpaper.jpg",
             alt: "iGadgetMedic",
         },
 

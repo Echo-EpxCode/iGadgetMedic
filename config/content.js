@@ -755,7 +755,7 @@ const content = {
         addressLabel: "Visit Us",
     },
     footer: {
-        description: "Alaga namin ang iyong phone!",
+        description: "Restoring Devices. Reconnecting Lives.",
 
         navigation: [
             { label: "Home", url: "#top" },
@@ -782,12 +782,12 @@ const content = {
 
         address: "Davao City, Philippines",
 
-        directionsUrl: "https://maps.app.goo.gl/pG573JaAyPPtMwRk7",
+        directionsUrl: "https://maps.app.goo.gl/hE6K5wnMUvAsESde6",
 
         // Optional. Use a Google Maps Embed API URL or
         // a valid Google Maps embed URL.
         mapEmbedUrl:
-            "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3227.4732111839226!2d125.56728157394448!3d7.058096992944353!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x32f973002081e72b%3A0x235ef5c45dd73789!2skphonetech!5e1!3m2!1sen!2sph!4v1795490983493!5m2!1sen!2sph",
+            "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3227.4721559392033!2d125.56694617394415!3d7.058248292944123!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x32f9730063d20b15%3A0x650ddf974a2b7132!2siGadgetMedic%20Cellphone%20Repair%20Shop!5e1!3m2!1sen!2sph!4v1796003765754!5m2!1sen!2sph",
     },
     finalCta: {
         eyebrow: "Ready When You Are",

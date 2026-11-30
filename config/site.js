@@ -25,9 +25,9 @@ const site = {
     // CONTACT INFORMATION
     // =====================================================
 
-    phone: "0999 583 7313",
+    phone: "+63 931 003 0218",
 
-    email: "charliecorrompido@gmail.com",
+    email: "delax2006@gmail.com",
 
     address: "Matina Crossing, Davao City, Philippines",
 
@@ -73,7 +73,7 @@ const site = {
             {
                 id: "phone",
                 label: "Call us",
-                url: "tel:09995837313",
+                url: "tel:0931 003 0218",
                 enabled: true,
                 color: "#15803D",
                 icon: "bi-telephone-fill",

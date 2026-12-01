@@ -5,7 +5,7 @@
 <header class="site-header sticky top-0 z-50 border-b border-[var(--color-border)] bg-[var(--color-background)]">
 
     <!-- HEADER CONTENT -->
-    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+    <div class="site-header__inner mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
 
 <!-- BRAND -->
         <a href="#hero"
@@ -14,7 +14,7 @@
 
             <!-- LOGO -->
             <span
-                class="relative grid h-20 w-20 shrink-0 place-items-center rounded-full bg-yellow-300/10 shadow-[0_0_24px_8px_rgba(250,204,21,0.5)]"
+                class="site-header__brand-mark relative grid h-20 w-20 shrink-0 place-items-center rounded-full bg-yellow-300/10 shadow-[0_0_24px_8px_rgba(250,204,21,0.5)]"
                 aria-hidden="true">
                 <img class=" h-full w-full rounded-full object-contain"
                     src="./assets/images/iGadgetMedics/logo-transparent.png" alt="">
@@ -71,53 +71,53 @@
 
     </div>
 
-    <!-- =====================================================
-         MOBILE NAVIGATION BACKDROP
-         ===================================================== -->
-
-    <button type="button" class="mobile-navigation-backdrop" aria-label="Close navigation menu" tabindex="-1"
-        aria-hidden="true" data-menu-backdrop inert></button>
-
-    <!-- =====================================================
-         MOBILE NAVIGATION DRAWER
-         ===================================================== -->
-
-    <aside id="mobile-navigation" class="mobile-navigation focus:outline-none" role="dialog" aria-modal="true"
-        aria-label="Mobile navigation" aria-hidden="true" inert data-mobile-navigation>
-
-        <!-- DRAWER HEADER -->
-        <div class="mobile-navigation-header">
-            <span class="mobile-navigation-title">Navigation</span>
-
-            <button type="button" class="mobile-navigation-close" aria-label="Close navigation menu" data-menu-close>
-                <i class="bi bi-x-lg" aria-hidden="true"></i>
-            </button>
-        </div>
-
-        <!-- DRAWER LINKS -->
-        <nav class="mobile-navigation-links" aria-label="Mobile navigation links">
-            <a href="#hero" data-menu-link>
-                Home
-            </a>
-
-            <a href="#statistics" data-menu-link>
-                About
-            </a>
-
-            <a href="#services" data-menu-link>
-                Services
-            </a>
-
-            <a href="#location" data-menu-link>
-                Contact
-            </a>
-
-            <a href="#statistics" class="mobile-navigation-cta" data-menu-link>
-                <span>Connect With Us</span>
-                <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-            </a>
-        </nav>
-
-    </aside>
-
 </header>
+
+<!-- =====================================================
+     MOBILE NAVIGATION BACKDROP
+     ===================================================== -->
+
+<button type="button" class="mobile-navigation-backdrop" aria-label="Close navigation menu" tabindex="-1"
+    aria-hidden="true" data-menu-backdrop inert></button>
+
+<!-- =====================================================
+     MOBILE NAVIGATION DRAWER
+     ===================================================== -->
+
+<aside id="mobile-navigation" class="mobile-navigation focus:outline-none" role="dialog" aria-modal="true"
+    aria-label="Mobile navigation" aria-hidden="true" inert data-mobile-navigation>
+
+    <!-- DRAWER HEADER -->
+    <div class="mobile-navigation-header">
+        <span class="mobile-navigation-title">Navigation</span>
+
+        <button type="button" class="mobile-navigation-close" aria-label="Close navigation menu" data-menu-close>
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+    </div>
+
+    <!-- DRAWER LINKS -->
+    <nav class="mobile-navigation-links" aria-label="Mobile navigation links">
+        <a href="#hero" data-menu-link>
+            Home
+        </a>
+
+        <a href="#statistics" data-menu-link>
+            About
+        </a>
+
+        <a href="#services" data-menu-link>
+            Services
+        </a>
+
+        <a href="#location" data-menu-link>
+            Contact
+        </a>
+
+        <a href="#statistics" class="mobile-navigation-cta" data-menu-link>
+            <span>Connect With Us</span>
+            <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+        </a>
+    </nav>
+
+</aside>

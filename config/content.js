@@ -16,8 +16,8 @@ const content = {
         },
 
         secondaryAction: {
-            label: "View Services",
-            href: "#services",
+            label: "Save Contact",
+            href: "#save-contact",
         },
 
         highlights: ["Fast Repairs", "High-Quality Parts", "Expert Technicians"],

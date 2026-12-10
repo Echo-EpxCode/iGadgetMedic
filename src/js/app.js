@@ -657,6 +657,10 @@ function updateHeroContent() {
 
     if (secondaryAction && hero.secondaryAction) {
         secondaryAction.href = hero.secondaryAction.href;
+        secondaryAction.addEventListener("click", (event) => {
+            event.preventDefault();
+            downloadBusinessContact();
+        });
     }
 
     if (secondaryLabel && hero.secondaryAction) {
@@ -707,6 +711,42 @@ function updateHeroContent() {
     if (cardDescription && hero.card) {
         cardDescription.textContent = hero.card.description;
     }
+}
+
+function downloadBusinessContact() {
+    const phoneNumber = site.phone.replace(/[^\d+]/g, "");
+
+    if (!site.name || !phoneNumber) {
+        throw new Error("Cannot create a contact card without a business name and phone number.");
+    }
+
+    const escapeVCardValue = (value) =>
+        value
+            .replace(/\\/g, "\\\\")
+            .replace(/[\r\n]/g, "\\n")
+            .replace(/,/g, "\\,")
+            .replace(/;/g, "\\;");
+
+    const vCard = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        `FN:${escapeVCardValue(site.name)}`,
+        `N:;${escapeVCardValue(site.name)};;;`,
+        `ORG:${escapeVCardValue(site.name)}`,
+        `TEL;TYPE=CELL:${phoneNumber}`,
+        "END:VCARD",
+        "",
+    ].join("\r\n");
+    const vCardBlob = new Blob([vCard], { type: "text/vcard;charset=utf-8" });
+    const objectUrl = URL.createObjectURL(vCardBlob);
+    const downloadLink = document.createElement("a");
+
+    downloadLink.href = objectUrl;
+    downloadLink.download = `${site.name.replace(/[^a-z0-9_-]/gi, "_")}.vcf`;
+    document.body.appendChild(downloadLink);
+    downloadLink.click();
+    downloadLink.remove();
+    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
 }
 
 /*

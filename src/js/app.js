@@ -675,11 +675,12 @@ function updateHeroContent() {
         hero.highlights.forEach((highlight) => {
             const item = document.createElement("div");
 
-            item.className = "flex min-w-0 items-center justify-center gap-1 whitespace-nowrap";
+            item.className =
+                "inline-flex min-w-0 items-center gap-2 whitespace-nowrap rounded-full border border-white/20 bg-black/20 px-3 py-2 text-xs font-medium backdrop-blur-sm";
 
             const icon = document.createElement("i");
 
-            icon.className = "bi bi-check-circle-fill text-[var(--color-primary)]";
+            icon.className = "bi bi-check-circle-fill text-[var(--color-secondary)]";
 
             icon.setAttribute("aria-hidden", "true");
 

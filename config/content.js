@@ -11,19 +11,19 @@ const content = {
             "Mabilis. Maayos. Mapagkatiwalaan",
 
         primaryAction: {
-            label: "Connect With Us",
-            href: "#statistics",
+            label: "Message Us",
+            href: "https://m.me/iGadgetMedic",
         },
 
         secondaryAction: {
-            label: "Learn More",
+            label: "View Services",
             href: "#services",
         },
 
-        highlights: ["Fast Repairs", "High-Quality Parts", "Expert Technicians", "Affordable Prices"],
+        highlights: ["Fast Repairs", "High-Quality Parts", "Expert Technicians"],
 
         image: {
-            src: "./assets/images/iGadgetMedics/wallpaper.jpg",
+            src: "./assets/images/iGadgetMedics/wallpaper-2.jpeg",
             alt: "iGadgetMedic",
         },
 

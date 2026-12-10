@@ -573,6 +573,8 @@ function updateHeroContent() {
 
     const secondaryLabel = document.querySelector("[data-hero-secondary-label]");
 
+    const contactShareStatus = document.querySelector("[data-contact-share-status]");
+
     const highlights = document.querySelector("[data-hero-highlights]");
 
     const cardTitle = document.querySelector("[data-hero-card-title]");
@@ -657,9 +659,35 @@ function updateHeroContent() {
 
     if (secondaryAction && hero.secondaryAction) {
         secondaryAction.href = hero.secondaryAction.href;
-        secondaryAction.addEventListener("click", (event) => {
+        secondaryAction.addEventListener("click", async (event) => {
             event.preventDefault();
-            downloadBusinessContact();
+
+            if (contactShareStatus) {
+                contactShareStatus.hidden = true;
+                contactShareStatus.textContent = "";
+            }
+
+            try {
+                const shared = await shareBusinessContact();
+
+                if (!shared && contactShareStatus) {
+                    contactShareStatus.textContent =
+                        "This browser can't open a contact share sheet. Try a supported mobile browser.";
+                    contactShareStatus.hidden = false;
+                }
+            } catch (error) {
+                if (error instanceof DOMException && error.name === "AbortError") {
+                    return;
+                }
+
+                if (contactShareStatus) {
+                    contactShareStatus.textContent =
+                        "Couldn't open the contact share sheet. Please try again.";
+                    contactShareStatus.hidden = false;
+                }
+
+                console.error("Failed to share the contact card.", error);
+            }
         });
     }
 
@@ -713,11 +741,23 @@ function updateHeroContent() {
     }
 }
 
-function downloadBusinessContact() {
+async function shareBusinessContact() {
+    if (!site.name || typeof site.phone !== "string") {
+        throw new Error("Cannot create a contact card without a business name and phone number.");
+    }
+
     const phoneNumber = site.phone.replace(/[^\d+]/g, "");
 
-    if (!site.name || !phoneNumber) {
-        throw new Error("Cannot create a contact card without a business name and phone number.");
+    if (!phoneNumber) {
+        throw new Error("Cannot create a contact card without a valid phone number.");
+    }
+
+    if (
+        typeof File === "undefined" ||
+        typeof navigator.share !== "function" ||
+        typeof navigator.canShare !== "function"
+    ) {
+        return false;
     }
 
     const escapeVCardValue = (value) =>
@@ -737,16 +777,17 @@ function downloadBusinessContact() {
         "END:VCARD",
         "",
     ].join("\r\n");
-    const vCardBlob = new Blob([vCard], { type: "text/vcard;charset=utf-8" });
-    const objectUrl = URL.createObjectURL(vCardBlob);
-    const downloadLink = document.createElement("a");
+    const contactFile = new File([vCard], `${site.name.replace(/[^a-z0-9_-]/gi, "_")}.vcf`, {
+        type: "text/vcard",
+    });
 
-    downloadLink.href = objectUrl;
-    downloadLink.download = `${site.name.replace(/[^a-z0-9_-]/gi, "_")}.vcf`;
-    document.body.appendChild(downloadLink);
-    downloadLink.click();
-    downloadLink.remove();
-    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+    if (!navigator.canShare({ files: [contactFile] })) {
+        return false;
+    }
+
+    await navigator.share({ files: [contactFile], title: site.name });
+
+    return true;
 }
 
 /*

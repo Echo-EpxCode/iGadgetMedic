@@ -37,9 +37,9 @@ const site = {
 
     google: "https://www.google.com",
 
-    facebook: "https://www.facebook.com/profile.php?id=61579611569519",
+    facebook: "https://www.facebook.com/iGadgetMedic",
 
-    tiktok: "https://www.tiktok.com/@kibatech01",
+    tiktok: "https://www.tiktok.com/@bhelleangeladalabs",
 
     // =====================================================
     // WEBSITE

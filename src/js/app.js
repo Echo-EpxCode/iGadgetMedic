@@ -752,11 +752,7 @@ async function shareBusinessContact() {
         throw new Error("Cannot create a contact card without a valid phone number.");
     }
 
-    if (
-        typeof File === "undefined" ||
-        typeof navigator.share !== "function" ||
-        typeof navigator.canShare !== "function"
-    ) {
+    if (typeof navigator.share !== "function") {
         return false;
     }
 
@@ -777,15 +773,21 @@ async function shareBusinessContact() {
         "END:VCARD",
         "",
     ].join("\r\n");
-    const contactFile = new File([vCard], `${site.name.replace(/[^a-z0-9_-]/gi, "_")}.vcf`, {
-        type: "text/vcard",
-    });
+    if (typeof File !== "undefined" && typeof navigator.canShare === "function") {
+        const contactFile = new File([vCard], `${site.name.replace(/[^a-z0-9_-]/gi, "_")}.vcf`, {
+            type: "text/vcard",
+        });
 
-    if (!navigator.canShare({ files: [contactFile] })) {
-        return false;
+        if (navigator.canShare({ files: [contactFile] })) {
+            await navigator.share({ files: [contactFile], title: site.name });
+            return true;
+        }
     }
 
-    await navigator.share({ files: [contactFile], title: site.name });
+    await navigator.share({
+        title: `${site.name} contact`,
+        text: `${site.name}\nPhone: ${site.phone}`,
+    });
 
     return true;
 }
